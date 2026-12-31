@@ -1,0 +1,56 @@
+
+#include <LiquidCrystal.h>
+
+// LCD: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+int counter = 0;
+
+void setup()
+{
+  lcd.begin(16, 2);
+
+  lcd.setCursor(0, 0);
+  lcd.print("Counter Program");
+
+  lcd.setCursor(0, 1);
+  lcd.print("Count: 0");
+}
+
+void loop()
+{
+  lcd.setCursor(7, 1);
+
+  lcd.print("    ");  // Clear old number
+
+  lcd.setCursor(7, 1);
+  lcd.print(counter);
+
+  delay(500);
+
+  counter++;
+
+  if (counter > 100)
+  {
+    counter = 0;
+  }
+}
+
+
+
+1. LCD connections
+Use the same LCD connections from your previous Hello World experiment.
+LCD pin	Arduino UNO
+VSS	GND
+VDD	5V
+V0	Potentiometer middle pin
+RS	12
+RW	GND
+E	11
+D4	5
+D5	4
+D6	3
+D7	2
+A	5V (through suitable resistor)
+K	GND
+
