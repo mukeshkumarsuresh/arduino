@@ -1,0 +1,62 @@
+
+#include <LiquidCrystal.h>
+
+// LCD: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+int potPin = A0;
+int ledPin = 9;
+
+int adcValue = 0;
+int pwmValue = 0;
+int brightness = 0;
+
+void setup()
+{
+  lcd.begin(16, 2);
+  pinMode(ledPin, OUTPUT);
+
+  lcd.setCursor(0, 0);
+  lcd.print("LED Brightness");
+}
+
+void loop()
+{
+  // Read potentiometer
+  adcValue = analogRead(potPin);
+
+  // Convert ADC (0-1023) to PWM (0-255)
+  pwmValue = map(adcValue, 0, 1023, 0, 255);
+
+  // Convert PWM to percentage
+  brightness = map(pwmValue, 0, 255, 0, 100);
+
+  // Control LED brightness
+  analogWrite(ledPin, pwmValue);
+
+  // Display ADC value
+  lcd.setCursor(0, 0);
+  lcd.print("ADC:");
+  lcd.print(adcValue);
+  lcd.print("     ");
+
+  // Display PWM and brightness
+  lcd.setCursor(0, 1);
+  lcd.print("PWM:");
+  lcd.print(pwmValue);
+  lcd.print(" ");
+  lcd.print(brightness);
+  lcd.print("%  ");
+
+  delay(200);
+}
+
+
+
+
+//Objective
+When you rotate the potentiometer:
+- LED brightness should increase or decrease.
+- LCD should display ADC value (0–1023).
+- LCD should display PWM value (0–255).
+- LCD should display brightness percentage (0–100%).
