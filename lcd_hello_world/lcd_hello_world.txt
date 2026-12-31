@@ -1,0 +1,40 @@
+
+#include <LiquidCrystal.h>
+
+// LCD pins: RS, EN, D4, D5, D6, D7
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+void setup()
+{
+  lcd.begin(16, 2);
+
+  lcd.setCursor(0, 0);
+  lcd.print("Hello World!");
+
+  lcd.setCursor(0, 1);
+  lcd.print("Arduino Uno");
+}
+
+void loop()
+{
+}
+
+
+
+//LCD to Arduino Uno connections
+LCD pin	Pin name	Arduino Uno
+1	VSS	GND
+2	VDD	5V
+3	V0	Potentiometer middle pin
+4	RS	12
+5	RW	GND
+6	EN	11
+7–10	D0–D3	Not connected
+11	D4	5
+12	D5	4
+13	D6	3
+14	D7	2
+15	LED+	5V (through suitable resistor if needed)
+16	LED−	GND
+Connect the two outer potentiometer pins to 5V and GND.
+
