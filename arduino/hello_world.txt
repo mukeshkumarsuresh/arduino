@@ -4,7 +4,7 @@ void setup() {
 }
 
 void loop() {
-  // Print "Hello World!" followed by a new line
+  // Print "Hello World!"
   Serial.println("Hello World!");
   
   // Wait 1 second (1000 milliseconds) before repeating
