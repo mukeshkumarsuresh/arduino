@@ -1,0 +1,62 @@
+
+#include <LiquidCrystal.h>
+
+// LCD connections: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+int potPin = A0;
+int adcValue = 0;
+
+void setup()
+{
+  lcd.begin(16, 2);
+  lcd.clear();
+
+  lcd.setCursor(0, 0);
+  lcd.print("ADC VALUE:");
+
+  lcd.setCursor(0, 1);
+  lcd.print("Value: ");
+}
+
+void loop()
+{
+  adcValue = analogRead(potPin);
+
+  // Always print on second line
+  lcd.setCursor(7, 1);
+
+  // Clear previous reading
+  lcd.print("    ");
+
+  lcd.setCursor(7, 1);
+  lcd.print(adcValue);
+
+  delay(200);
+}
+
+
+
+LCD to Arduino UNO
+Use the same LCD connections from the previous experiment.
+LCD pin	Arduino UNO
+RS	12
+E	11
+D4	5
+D5	4
+D6	3
+D7	2
+RW	GND
+VSS	GND
+VDD	5V
+V0	Contrast potentiometer middle pin
+A	5V through suitable resistor
+K	GND
+
+
+Potentiometer to Arduino UNO
+A potentiometer has three terminals.
+Potentiometer pin	Arduino UNO
+First terminal	5V
+Middle terminal	A0
+Third terminal	GND
